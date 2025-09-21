@@ -40,15 +40,15 @@
         </a>
 
       
-        <a href="https://instagram.com/placeholder" target="_blank" class="btn-action flex items-center justify-between px-4 py-3 rounded-xl bg-white/6 hover:bg-white/10">
+        <a href="https://share.google/Yxp0w0t7kwHGJi3E8" target="_blank" class="btn-action flex items-center justify-between px-4 py-3 rounded-xl bg-white/6 hover:bg-white/10">
           <div class="flex items-center gap-3"><i class='bx bxl-instagram text-2xl'></i><div>
             <div class="text-sm">Instagram</div>
-            <div class="text-xs text-slate-400">@placeholder</div>
+            <div class="text-xs text-slate-400">@quickpainters</div>
           </div></div>
           <i class='bx bx-chevron-right'></i>
         </a>
 
-        <a href="https://facebook.com/placeholder" target="_blank" class="btn-action flex items-center justify-between px-4 py-3 rounded-xl bg-white/6 hover:bg-white/10">
+        <a href="https://share.google/SoMHhP4SeMGsEmlk0" target="_blank" class="btn-action flex items-center justify-between px-4 py-3 rounded-xl bg-white/6 hover:bg-white/10">
           <div class="flex items-center gap-3"><i class='bx bxl-facebook-square text-2xl'></i><div>
             <div class="text-sm">Facebook</div>
             <div class="text-xs text-slate-400">Page</div>
@@ -81,22 +81,62 @@
         </a>
 
         <!-- Save Contact -->
-        <button id="saveContactBtn" class="flex items-center justify-between px-4 py-3 rounded-xl bg-blue-600/90 hover:brightness-105">
+        <!-- <button id="saveContactBtn" class="flex items-center justify-between px-4 py-3 rounded-xl bg-blue-600/90 hover:brightness-105">
           <div class="flex items-center gap-3"><i class='bx bx-save text-2xl'></i><div>
             <div class="text-sm">Save Contact</div>
             <div class="text-xs text-slate-200">Add our contact to your phone</div>
           </div></div>
           <i class='bx bx-chevron-right'></i>
-        </button>
+        </button> -->
       </div>
 
       <!-- Embedded video -->
-      <!-- <div class="mt-6">
-        <h3 class="text-sm text-slate-300 mb-2">Watch our intro</h3>
+      <div class="mt-6">
+        <h3 class="text-sm text-slate-300 mb-2" style="color: black; font-weight: bold;">Watch our intro</h3>
         <div class="aspect-video rounded-xl overflow-hidden">
-          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video placeholder" allowfullscreen class="w-full h-full"></iframe>
+          <iframe src="quick painters.mp4" title="Video placeholder" allowfullscreen class="w-full h-full"></iframe>
         </div>
-      </div> -->
+      </div>
+      
+      <!-- Image Gallery Section -->
+<div class="mt-6">
+  <h3 class="text-sm text-slate-300 mb-4" style="color: black; font-weight: bold;">Our Work Gallery</h3>
+  <div class="grid grid-cols-2 gap-4">
+    <!-- Image 1 -->
+    <div class="w-full overflow-hidden rounded-xl">
+      <img src="IMG-20250911-WA0039.jpg" alt="Work 1" 
+           class="w-full h-50 object-cover rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
+           onclick="openModal(this.src)">
+    </div>
+
+    <!-- Image 2 -->
+    <div class="w-full overflow-hidden rounded-xl">
+      <img src="IMG-20250911-WA0040.jpg" alt="Work 2" 
+           class="w-full h-50 object-cover rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
+           onclick="openModal(this.src)">
+    </div>
+
+    <!-- Image 3 -->
+    <div class="w-full overflow-hidden rounded-xl">
+      <img src="IMG-20250911-WA0042.jpg" alt="Work 3" 
+           class="w-full h-40 object-cover rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
+           onclick="openModal(this.src)">
+    </div>
+
+    <!-- Image 4 -->
+    <div class="w-full overflow-hidden rounded-xl">
+      <img src="IMG-20250911-WA0043.jpg" alt="Work 4" 
+           class="w-full h-40 object-cover rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
+           onclick="openModal(this.src)">
+    </div>
+  </div>
+</div>
+
+<!-- Fullscreen Modal -->
+<div id="imageModal" class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50 p-4">
+  <button onclick="closeModal()" class="absolute top-4 right-4 text-white text-3xl font-bold">&times;</button>
+  <img id="modalImage" src="" class="max-h-[90vh] max-w-[90vw] rounded-xl shadow-2xl border-2 border-white">
+</div>
 
       <!-- Email subscribe -->
       <!-- <div class="mt-6 bg-slate-900/40 p-4 rounded-xl">
@@ -191,6 +231,25 @@
     //   document.getElementById('subscribeEmail').value = '';
     //   alert('Subscribed — stored locally. Integrate with your email provider to collect real leads.');
     // });
+
+    // Open modal with clicked image
+function openModal(src) {
+  document.getElementById('imageModal').classList.remove('hidden');
+  document.getElementById('modalImage').src = src;
+}
+
+// Close modal
+function closeModal() {
+  document.getElementById('imageModal').classList.add('hidden');
+}
+
+// Close modal when clicking outside the image
+document.getElementById('imageModal').addEventListener('click', function (e) {
+  if (e.target === this) {
+    closeModal();
+  }
+});
+
 
     // ---------- vCard generation & save contact ----------
     function buildVCard(){
